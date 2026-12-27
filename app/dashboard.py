@@ -2,9 +2,9 @@
 import streamlit as st
 from PIL import Image
 
-from detector import detect_road_damage
-from severity import calculate_severity
-from priority import calculate_priority
+from app.detector import detect_road_damage
+from app.severity import calculate_severity
+from app.priority import calculate_priority
 
 
 st.set_page_config(

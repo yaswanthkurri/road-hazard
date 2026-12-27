@@ -1,11 +1,18 @@
 
+from pathlib import Path
+
+import streamlit as st
 from ultralytics import YOLO
 from PIL import Image
 
-MODEL_PATH = "runs/detect/runs/road_damage_yolo11n-2/weights/best.pt"
+MODEL_PATH = Path(__file__).resolve().with_name("road_damage_yolo11n.pt")
 
-# Load trained model
-model = YOLO(MODEL_PATH)
+
+@st.cache_resource
+def load_model():
+    if not MODEL_PATH.is_file():
+        raise FileNotFoundError(f"Trained model checkpoint not found: {MODEL_PATH}")
+    return YOLO(str(MODEL_PATH))
 
 CLASS_NAMES = {
     0: "Longitudinal Crack",
@@ -17,6 +24,7 @@ CLASS_NAMES = {
 
 def detect_road_damage(image):
 
+    model = load_model()
     results = model.predict(
         source=image,
         imgsz=640,

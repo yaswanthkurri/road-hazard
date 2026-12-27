@@ -10,6 +10,7 @@ data/
 runs/
 logs/
 *.pt
+!app/road_damage_yolo11n.pt
 
 # built by `python -m src.export_web`; published on the gh-pages branch
 web/models/

@@ -70,10 +70,11 @@ To publish it, push the project to GitHub, then sign in at
 - **Repository:** your GitHub repository
 - **Branch:** `main` (or the branch you pushed)
 - **Main file path:** `app/dashboard.py`
+- **Python version:** 3.12 in Advanced settings
 
 Community Cloud installs the packages from `requirements.txt` and runs the app
-on CPU. The first model load can take a little longer; subsequent reruns reuse
-the loaded model.
+on CPU. It installs OpenCV's Linux libraries from `packages.txt`. The first
+model load can take a little longer; subsequent reruns reuse the loaded model.
 
 ## How it works
 
